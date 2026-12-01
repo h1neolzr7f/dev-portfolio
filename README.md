@@ -40,6 +40,13 @@
 | [学生管理](https://github.com/h1neolzr7f/student-manager) | Java 课程实验，桌面端信息管理 | Java、Swing、JDBC |
 | [樱夜·尸潮](https://github.com/h1neolzr7f/sakurayo-zombietide) | 离线 Roguelite 射击游戏 | Canvas、JavaScript、Android WebView |
 | [边缘图阁 GalleryEdge](https://github.com/h1neolzr7f/GalleryEdge) | 作品索引 + 图形化运维面板（安装、抓取、入库、发布 / 回滚、备份） | Python、TypeScript、SQLite / Turso、Cloudflare Worker |
+| [DSH Edge Orchestrator](https://github.com/h1neolzr7f/dsh-edge-orchestrator) | 跨设备 Agent 编排系统（动态配对、可续传产物、隔离补丁执行、8 个 Cordis 工具） | Go、Dart / Flutter、Node.js |
+| [grokbot-lite](https://github.com/h1neolzr7f/grokbot-lite) | 无图形界面 Linux 服务器运行 Grok Bot（约 190 MB）与一键运维工具 | Bash、systemd、Electron fuses |
+| [apk-reverse](https://github.com/h1neolzr7f/apk-reverse) | Android APK 逆向工程脚本集与自动化合约门禁（778+ 测试） | Python、Frida、ADB |
+| [理塘百宝箱](https://github.com/h1neolzr7f/litang-baibaoxiang) | 本地超分、自动打码与元数据清理工具（Windows / Android） | Python、OpenCV、Pytest |
+| [箱庭的镇魂曲 MV](https://github.com/h1neolzr7f/hakoniwa-requiem-mv) | Vocaloid 叙事绘本风 AI MV 制作工程（角色、关键帧、音轨与视频合成） | TypeScript、Remotion、Python |
+| [傅丽蝇梦（进行中）](https://github.com/h1neolzr7f/fuli-yingmeng-wip) | 果蝇连接组（MaleCNS-600b）游玩东方弹幕仿真研究与无头回归测试 | JavaScript、Python |
+| [国考真题汇编与题库](https://github.com/h1neolzr7f/guokao-real-exams-2022-2026) | 2022–2026 国考 15 卷行测（1974 题）+ 15 套申论汇编及[按题型分册题库](https://github.com/h1neolzr7f/guokao-exam-bank) | Markdown、CSV、核验报告 |
 
 更多项目说明见[项目经历](./项目经历.md)。
 
