@@ -54,6 +54,16 @@ firmware/
   System/     延时与串口
   CMSIS/      Cortex-M3 启动文件
   Libraries/  STM32 标准外设库
+sim/
+  aquarium_sim.py       无硬件主机端控制逻辑数字孪生 & MQTT 遥测模拟器
+  test_aquarium_sim.py  阈值控制、远程投喂与 24 小时闭环仿真单元测试
 ```
 
-**技术栈** C、STM32F103、Keil MDK、ESP8266 MQTT、DS18B20、OLED、28BYJ-48
+## 无硬件主机端仿真与测试
+
+```bash
+make test   # 运行阈值/报警/远程指令/24h 闭环单元测试
+make sim    # 输出 24 小时闭环仿真与阿里云 MQTT 遥测 JSON 样例
+```
+
+**技术栈** C、STM32F103、Keil MDK、ESP8266 MQTT、DS18B20、OLED、28BYJ-48、Python（主机端仿真测试）
