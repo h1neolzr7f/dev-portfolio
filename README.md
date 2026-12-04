@@ -2,10 +2,11 @@
 
 这里整理我公开维护的形式化数学研究、本地优先 AI 与系统工程工具，以及课程实践。每个项目的代码、运行说明与验证边界以对应仓库为准。
 
-## 形式化数学与数学物理（Lean 4 + Mathlib · 42 篇 · 42 枚 Zenodo DOI）
+## 形式化数学与数学物理（Lean 4 + Mathlib · 43 篇 · 43 枚 Zenodo DOI）
 
-- **[理塘学术俱乐部（Litang Academic Club）](https://github.com/h1neolzr7f/litang-academic-club)**（[在线 SSR 索引页](https://h1neolzr7f.github.io/litang-academic-club/) · [Zenodo 官方合集 (42)](https://zenodo.org/communities/litang-academic-club/)）：共收录 **42 篇**零 `sorry`、零 `native_decide`、仅用标准公理的 Lean 4 + Mathlib 机器验证成果（合计 **63,270 行** Lean 4、**430 页**预印本 PDF）：
-  - **Tier 0 · 双内核认证旗舰（5 篇 · Lean 4.34.1 + 独立 Rust `nanoda_bin` · 25,665L · 22 条纯 Mathlib 主定理）**：
+- **[理塘学术俱乐部（Litang Academic Club）](https://github.com/h1neolzr7f/litang-academic-club)**（[在线 SSR 索引页](https://h1neolzr7f.github.io/litang-academic-club/) · [Zenodo 官方合集 (43)](https://zenodo.org/communities/litang-academic-club/) · [llms.txt](https://h1neolzr7f.github.io/litang-academic-club/llms.txt)）：共收录 **43 篇**零 `sorry`、零 `native_decide`、仅用标准公理的 Lean 4 + Mathlib 机器验证成果（合计 **69,871 行** Lean 4、**438 页**预印本 PDF）：
+  - **Tier 0 · 双内核 + 独立公网 CI 认证旗舰（6 / 6 仓 · Lean 4.34.1 + 独立 Rust `nanoda_bin` · 32,266L · 31 条纯 Mathlib 主定理）**：
+    - [sharp-ball-l1-cotype-lean](https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean)（`v1.1.0` 9/9 纯 Mathlib：$\varphi_2$ 零正则性精确最优与唯一性 $K=8$、Ball 扩张显式改进上界 $2\sqrt{2},\,8\sqrt{2}/\pi$ 与 6× 锚点回收连续 $L_1$ Markov cotype 2 $C^2\le 32/52$）
     - [quantum-mass-gap-locality-lean](https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean)（5/5 无条件：任意图 Lieb–Robinson、无围道实高斯 Hastings 指数聚类、LSM / Affleck–Lieb、周期 AKLT 唯一性与指数聚类）
     - [haldane-aklt-spectral-gap-lean](https://github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean)（无条件周期 AKLT 谱间隙 $\gamma_L \ge 1/6$、Knabe $m=3$、有限维 Trotter 空间转移正定性与 11.9× 锐化 Haldane 自举）
     - [hilbert-l1-lipschitz-extension-lean](https://github.com/h1neolzr7f/hilbert-l1-lipschitz-extension-lean)（Ball 1992 Hilbert→$\ell_1/L_1$ 显式扩张常数 $9\sqrt{2}, 18$ 与连续 $L_1(\Omega,\mu)$ 非可逆 Markov cotype 2）
@@ -13,7 +14,19 @@
     - [l1-markov-cotype-two-lean](https://github.com/h1neolzr7f/l1-markov-cotype-two-lean)（35.7% 锐化 $\ell_1$ 度量 Markov cotype 2，$C^2 = 1944/3888$，任意指标集与非可逆平稳链）
   - **Tier 1–3 · OMA 第三方基准公网 CI（37 / 37 仓 · Lean 4.33.1 · 37,605L）**：全部实机跑通 GitHub Actions 内核编译、`#print axioms` 审计与 `DEVIATIONS.md` 声明核验。
 
-## 本地优先 AI 与系统工程主力
+## 原创算法、形式化系统与本地优先 AI 主力
+
+### [geovec-math-flow](https://github.com/h1neolzr7f/geovec-math-flow)
+
+**Cauchy–Poisson Varifold Flow (CPVF)** 原生矢量空间建模与生成引擎：以闭式双层/单层势能、端点涡旋消除、SRVF 弹性商空间、零自交曲线缩短流与离散 Helmholtz–Hodge 分层取代栅格像素与网格划分（率失真衰减 $\alpha\approx 1.27 >$ 小波 $0.68$），附 **16 条 Lean 4.34.1 + Mathlib 形式化定理**、PyTorch/WebGL2 实现与双轨全绿 CI。
+
+[源码与说明](https://github.com/h1neolzr7f/geovec-math-flow) · [16 条 Lean 4 定理](https://github.com/h1neolzr7f/geovec-math-flow/blob/main/lean/GeoVecTheorems.lean) · [双轨 CI](https://github.com/h1neolzr7f/geovec-math-flow/actions/workflows/ci.yml)
+
+### [verified-c99-kernels](https://github.com/h1neolzr7f/verified-c99-kernels)
+
+零依赖形式化验证 C99 微算子库：**34 条纯核心 Lean 4.36.0（零 Mathlib）全称等价定理** + **Lean AST → C99 字节级生成一致性校验**，覆盖 SWAR popcount（**23.7×**）/ bitrev / 魔数除法（**4.8×**）/ CRC32 Slicing-by-4（**7.6×**）/ 快速倍增斐波那契（**289×**）/ Varint（**2.7×**）/ 精确绕数（**8.1×**）/ 折线自交扫描线 / 64-bit 4-band SimHash 零漏检，配 **ASan+UBSan** 与 **614,536** 差分用例全绿 CI。
+
+[源码与说明](https://github.com/h1neolzr7f/verified-c99-kernels) · [34 条公理审计](https://github.com/h1neolzr7f/verified-c99-kernels/blob/main/lean/AxiomAudit.lean) · [CI](https://github.com/h1neolzr7f/verified-c99-kernels/actions/workflows/verify.yml)
 
 ### [grokbot-lite](https://github.com/h1neolzr7f/grokbot-lite)
 
