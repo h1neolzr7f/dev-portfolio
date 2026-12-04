@@ -18,15 +18,21 @@
 
 ### [geovec-math-flow](https://github.com/h1neolzr7f/geovec-math-flow)
 
-**Cauchy–Poisson Varifold Flow (CPVF)** 原生矢量空间建模与生成引擎：以闭式双层/单层势能、端点涡旋消除、SRVF 弹性商空间、零自交曲线缩短流与离散 Helmholtz–Hodge 分层取代栅格像素与网格划分（率失真衰减 $\alpha\approx 1.27 >$ 小波 $0.68$），附 **16 条 Lean 4.34.1 + Mathlib 形式化定理**、PyTorch/WebGL2 实现与双轨全绿 CI。
+**Cauchy–Poisson Varifold Flow (CPVF)** 原生矢量空间建模与生成引擎：以闭式双层/单层势能、端点涡旋消除、SRVF 弹性商空间、零自交曲线缩短流与离散 Helmholtz–Hodge 分层取代栅格像素与网格划分（率失真衰减 $\alpha\approx 1.27 >$ 小波 $0.68$），附 **16 条 Lean 4.34.1 + Mathlib 形式化定理**、**60fps 无限缩放 WebGL2 交互实验室** 与 PyTorch 双轨全绿 CI。
 
-[源码与说明](https://github.com/h1neolzr7f/geovec-math-flow) · [16 条 Lean 4 定理](https://github.com/h1neolzr7f/geovec-math-flow/blob/main/lean/GeoVecTheorems.lean) · [双轨 CI](https://github.com/h1neolzr7f/geovec-math-flow/actions/workflows/ci.yml)
+[在线 WebGL2 交互实验室](https://h1neolzr7f.github.io/geovec-math-flow/) · [源码与说明](https://github.com/h1neolzr7f/geovec-math-flow) · [16 条 Lean 4 定理](https://github.com/h1neolzr7f/geovec-math-flow/blob/main/lean/GeoVecTheorems.lean) · [双轨 CI](https://github.com/h1neolzr7f/geovec-math-flow/actions/workflows/ci.yml)
 
 ### [verified-c99-kernels](https://github.com/h1neolzr7f/verified-c99-kernels)
 
 零依赖形式化验证 C99 微算子库：**34 条纯核心 Lean 4.36.0（零 Mathlib）全称等价定理** + **Lean AST → C99 字节级生成一致性校验**，覆盖 SWAR popcount（**23.7×**）/ bitrev / 魔数除法（**4.8×**）/ CRC32 Slicing-by-4（**7.6×**）/ 快速倍增斐波那契（**289×**）/ Varint（**2.7×**）/ 精确绕数（**8.1×**）/ 折线自交扫描线 / 64-bit 4-band SimHash 零漏检，配 **ASan+UBSan** 与 **614,536** 差分用例全绿 CI。
 
 [源码与说明](https://github.com/h1neolzr7f/verified-c99-kernels) · [34 条公理审计](https://github.com/h1neolzr7f/verified-c99-kernels/blob/main/lean/AxiomAudit.lean) · [CI](https://github.com/h1neolzr7f/verified-c99-kernels/actions/workflows/verify.yml)
+
+### [linux-headless-guardian](https://github.com/h1neolzr7f/linux-headless-guardian)
+
+从 24/7 无头 Linux 实战主机提炼的零第三方依赖高可用自愈套件：包含**双端口零信任反向隧道守门桥**（HTTP 路由/大小硬白名单 + 严防回环/内网/云元数据/十六进制与八进制混淆 IP SSRF + 强制 `Connection: close` 防走私）、**纯 stdlib `asyncio` 亚秒级代理自愈反应器**（仅外科摘除死节点连接 + 原子遥测 JSON）、**IFB 对称 CAKE SQM + DSCP EF QoS**、zstd zram 内存压缩、OOM 免疫与加固 systemd 单元，配完整集成测试 + ShellCheck 全绿 CI。
+
+[源码与说明](https://github.com/h1neolzr7f/linux-headless-guardian) · [SSRF 防护模块](https://github.com/h1neolzr7f/linux-headless-guardian/blob/main/guardian/ssrf.py) · [CI](https://github.com/h1neolzr7f/linux-headless-guardian/actions/workflows/ci.yml)
 
 ### [grokbot-lite](https://github.com/h1neolzr7f/grokbot-lite)
 
