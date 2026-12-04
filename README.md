@@ -46,7 +46,6 @@
 | 项目 | 内容与最新实测状态 | 主要技术 |
 | --- | --- | --- |
 | [DSH Edge Orchestrator](https://github.com/h1neolzr7f/dsh-edge-orchestrator) | 跨设备 Agent 编排系统，3 节点 TLS Docker 编排、38 defs Schema 校验、10-node DAG 34.3k ops/s、TLS p50 0.65ms | Go、Dart / Flutter、Node.js、Docker |
-| [apk-reverse](https://github.com/h1neolzr7f/apk-reverse) | Android APK 逆向工程脚本集，统一 18 脚本 CLI 契约、4 大门禁与 **809 项**自动化测试（0 xfail） | Python、Frida、ADB |
 | [边缘图阁 GalleryEdge](https://github.com/h1neolzr7f/GalleryEdge) | 作品索引 + 运维面板（v1.0.0），211 项 pytest 全绿、FTS5 检索 1,608 QPS、Docker 与架构/基准文档 | Python、TypeScript、SQLite / Turso、Cloudflare Worker |
 | [DSH Optimized Config](https://github.com/h1neolzr7f/dsh-optimized-config) | **v2.0.0** 零依赖全栈便携整包（221 MiB：Node v24 + DSH + 6 插件 + 离线 MCP + 权限/预算护栏 + 5 项 Bats 沙盒测试） | Bash、Node 24、MCP、Bats |
 | [DSH Go Custom](https://github.com/h1neolzr7f/dsh-go-custom) | DSH Go 开源定制打包工具链（`v1.6.1-jiaren.3` APK、5 校验位重打包、跨版本无损迁移、6 项单测与基准） | Python、Bash、Android APK |
@@ -65,6 +64,6 @@
 
 ## 仓库与归档说明
 
-本仓库保存智能鱼缸代码，其余项目在独立仓库维护。活跃主线分别为 `Manga-NAI-GPT`、`NaiXueZhang-Studio-Upgrade`、`sakurayo-zombietide`；旧历史线与交接仓（`Manga-Editor-Desu-NAI`、`NaiXueZhang-Studio`、`NaiXueZhang-Studio-Dev`、`pixiv-nai-gallery-public`、`NaiXueZhang-Phone-APK`、`sakurayo-v46-handoff`）及纯上游收藏 Fork 均已规范标为 `Archived`。
+本仓库保存智能鱼缸代码，其余项目在独立仓库维护。活跃主线分别为 `Manga-NAI-GPT`、`NaiXueZhang-Studio-Upgrade`、`sakurayo-zombietide`；第三方开源社区接力维护仓为 `apk-reverse`（上游 `codeberg.org/reverse-skill-lab/apk-reverse`，不列作个人原创作品）。旧历史线与交接仓（`Manga-Editor-Desu-NAI`、`NaiXueZhang-Studio`、`NaiXueZhang-Studio-Dev`、`pixiv-nai-gallery-public`、`NaiXueZhang-Phone-APK`、`sakurayo-v46-handoff`）及纯上游收藏 Fork 均已规范标为 `Archived`。
 
 公开署名使用 GitHub 账号，不收录真实身份信息、设备密钥、私人运行数据与完整训练集。演示账号仅用于本地运行。
