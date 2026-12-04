@@ -1,38 +1,32 @@
 # 项目索引
 
-这里整理我公开维护的形式化数学研究、本地优先 AI 与系统工程工具，以及课程实践。每个项目的代码、运行说明与验证边界以对应仓库为准。
+这里整理我公开维护的系统工程、本地优先 AI 工具链、课程实践，以及自研 AI 形式化验证 Harness 的审计工具与压测产出。每个项目的源码、运行说明与验证边界以对应仓库为准。
 
-## 形式化数学与数学物理（Lean 4 + Mathlib · 43 篇 · 43 枚 Zenodo DOI）
-
-- **[理塘学术俱乐部（Litang Academic Club）](https://github.com/h1neolzr7f/litang-academic-club)**（[在线 SSR 索引页](https://h1neolzr7f.github.io/litang-academic-club/) · [Zenodo 官方合集 (43)](https://zenodo.org/communities/litang-academic-club/) · [llms.txt](https://h1neolzr7f.github.io/litang-academic-club/llms.txt)）：共收录 **43 篇**零 `sorry`、零 `native_decide`、仅用标准公理的 Lean 4 + Mathlib 机器验证成果（合计 **69,871 行** Lean 4、**438 页**预印本 PDF）：
-  - **Tier 0 · 双内核 + 独立公网 CI 认证旗舰（6 / 6 仓 · Lean 4.34.1 + 独立 Rust `nanoda_bin` · 32,266L · 31 条纯 Mathlib 主定理）**：
-    - [sharp-ball-l1-cotype-lean](https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean)（`v1.1.0` 9/9 纯 Mathlib：$\varphi_2$ 零正则性精确最优与唯一性 $K=8$、Ball 扩张显式改进上界 $2\sqrt{2},\,8\sqrt{2}/\pi$ 与 6× 锚点回收连续 $L_1$ Markov cotype 2 $C^2\le 32/52$）
-    - [quantum-mass-gap-locality-lean](https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean)（5/5 无条件：任意图 Lieb–Robinson、无围道实高斯 Hastings 指数聚类、LSM / Affleck–Lieb、周期 AKLT 唯一性与指数聚类）
-    - [haldane-aklt-spectral-gap-lean](https://github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean)（无条件周期 AKLT 谱间隙 $\gamma_L \ge 1/6$、Knabe $m=3$、有限维 Trotter 空间转移正定性与 11.9× 锐化 Haldane 自举）
-    - [hilbert-l1-lipschitz-extension-lean](https://github.com/h1neolzr7f/hilbert-l1-lipschitz-extension-lean)（Ball 1992 Hilbert→$\ell_1/L_1$ 显式扩张常数 $9\sqrt{2}, 18$ 与连续 $L_1(\Omega,\mu)$ 非可逆 Markov cotype 2）
-    - [lang-plaut-doubling-hilbert-lean](https://github.com/h1neolzr7f/lang-plaut-doubling-hilbert-lean)（100% 无微分 Lang–Plaut 2001 反例：30.9× 锐化倍增常数 2,484 与无穷维实 Hilbert 空间紧致反例）
-    - [l1-markov-cotype-two-lean](https://github.com/h1neolzr7f/l1-markov-cotype-two-lean)（35.7% 锐化 $\ell_1$ 度量 Markov cotype 2，$C^2 = 1944/3888$，任意指标集与非可逆平稳链）
-  - **Tier 1–3 · OMA 第三方基准公网 CI（37 / 37 仓 · Lean 4.33.1 · 37,605L）**：全部实机跑通 GitHub Actions 内核编译、`#print axioms` 审计与 `DEVIATIONS.md` 声明核验。
-
-## 原创算法、形式化系统与本地优先 AI 主力
-
-### [geovec-math-flow](https://github.com/h1neolzr7f/geovec-math-flow)
-
-**Cauchy–Poisson Varifold Flow (CPVF)** 原生矢量空间建模与生成引擎：以闭式双层/单层势能、端点涡旋消除、SRVF 弹性商空间、零自交曲线缩短流与离散 Helmholtz–Hodge 分层取代栅格像素与网格划分（率失真衰减 $\alpha\approx 1.27 >$ 小波 $0.68$），附 **16 条 Lean 4.34.1 + Mathlib 形式化定理**、**60fps 无限缩放 WebGL2 交互实验室** 与 PyTorch 双轨全绿 CI。
-
-[在线 WebGL2 交互实验室](https://h1neolzr7f.github.io/geovec-math-flow/) · [源码与说明](https://github.com/h1neolzr7f/geovec-math-flow) · [16 条 Lean 4 定理](https://github.com/h1neolzr7f/geovec-math-flow/blob/main/lean/GeoVecTheorems.lean) · [双轨 CI](https://github.com/h1neolzr7f/geovec-math-flow/actions/workflows/ci.yml)
-
-### [verified-c99-kernels](https://github.com/h1neolzr7f/verified-c99-kernels)
-
-零依赖形式化验证 C99 微算子库：**34 条纯核心 Lean 4.36.0（零 Mathlib）全称等价定理** + **Lean AST → C99 字节级生成一致性校验**，覆盖 SWAR popcount（**23.7×**）/ bitrev / 魔数除法（**4.8×**）/ CRC32 Slicing-by-4（**7.6×**）/ 快速倍增斐波那契（**289×**）/ Varint（**2.7×**）/ 精确绕数（**8.1×**）/ 折线自交扫描线 / 64-bit 4-band SimHash 零漏检，配 **ASan+UBSan** 与 **614,536** 差分用例全绿 CI。
-
-[源码与说明](https://github.com/h1neolzr7f/verified-c99-kernels) · [34 条公理审计](https://github.com/h1neolzr7f/verified-c99-kernels/blob/main/lean/AxiomAudit.lean) · [CI](https://github.com/h1neolzr7f/verified-c99-kernels/actions/workflows/verify.yml)
+## 系统工程、AI 基础设施与原创工具
 
 ### [linux-headless-guardian](https://github.com/h1neolzr7f/linux-headless-guardian)
 
-从 24/7 无头 Linux 实战主机提炼的零第三方依赖高可用自愈套件：包含**双端口零信任反向隧道守门桥**（HTTP 路由/大小硬白名单 + 严防回环/内网/云元数据/十六进制与八进制混淆 IP SSRF + 强制 `Connection: close` 防走私）、**纯 stdlib `asyncio` 亚秒级代理自愈反应器**（仅外科摘除死节点连接 + 原子遥测 JSON）、**IFB 对称 CAKE SQM + DSCP EF QoS**、zstd zram 内存压缩、OOM 免疫与加固 systemd 单元，配完整集成测试 + ShellCheck 全绿 CI。
+从 24/7 无头 Linux 实战主机提炼脱敏的零第三方依赖高可用自愈套件：双端口反向隧道白名单与 SSRF 防护（拦截回环/内网/云元数据/十六进制与八进制混淆 IP + `Connection: close` 防走私）、纯 stdlib `asyncio` 死节点外科摘除反应器、IFB 对称 CAKE SQM + DSCP EF QoS、zstd zram 与 OOM 免疫，配集成测试与 ShellCheck 全绿 CI。
 
 [源码与说明](https://github.com/h1neolzr7f/linux-headless-guardian) · [SSRF 防护模块](https://github.com/h1neolzr7f/linux-headless-guardian/blob/main/guardian/ssrf.py) · [CI](https://github.com/h1neolzr7f/linux-headless-guardian/actions/workflows/ci.yml)
+
+### [lean-harness-audit](https://github.com/h1neolzr7f/lean-harness-audit)
+
+本人自研闭源多 Agent Lean 4 求解 Harness 的**开源审计与防作弊门禁**：0ms 嵌套注释/字符串词法预检（拦截 `sorry`/`admit`/`native_decide`/`axiom` 与 TCB 漂移）、`/proc/meminfo` OOM 守护与进程组超时清理、`#print axioms` 校验、**12 项实战工程翻车复盘**（迭代校验 `22.3s → 11.2s`、单遍双内核 `252.5s → 62.6s`），附三语架构与遥测交互看板。
+
+[在线架构与遥测看板](https://h1neolzr7f.github.io/lean-harness-audit/) · [源码与 CLI](https://github.com/h1neolzr7f/lean-harness-audit) · [12 项工程复盘](https://github.com/h1neolzr7f/lean-harness-audit/blob/main/docs/FAILURE_MODES.md) · [CI](https://github.com/h1neolzr7f/lean-harness-audit/actions/workflows/ci.yml)
+
+### [geovec-math-flow](https://github.com/h1neolzr7f/geovec-math-flow)
+
+**CPVF-v6** 水密平滑单元 + 5-Stop 渐变 + 余维-1 独立墨线矢量化与解析 Cauchy–Poisson 引擎，附 16 条 Lean 4.34.1 辅助核验与 **三语在线生产级矢量工坊**（4 位 CC BY-NC-SA 4.0 AI 娘立绘 4K 卷帘放大、一键提线稿、点选局部换色、零服务器传图矢量化与 SVG/4K PNG 导出）。
+
+[在线三语矢量工坊](https://h1neolzr7f.github.io/geovec-math-flow/) · [源码与说明](https://github.com/h1neolzr7f/geovec-math-flow) · [16 条 Lean 4 核验](https://github.com/h1neolzr7f/geovec-math-flow/blob/main/lean/GeoVecTheorems.lean) · [双轨 CI](https://github.com/h1neolzr7f/geovec-math-flow/actions/workflows/ci.yml)
+
+### [verified-c99-kernels](https://github.com/h1neolzr7f/verified-c99-kernels)
+
+零依赖验证 C99 微算子库：34 条纯核心 Lean 4.36.0（零 Mathlib）等价性核验 + Lean AST → C99 字节级生成一致性校验，覆盖 SWAR popcount / bitrev / 魔数除法 / CRC32 / 快速倍增斐波那契 / Varint / 精确绕数 / 折线自交扫描线 / 64-bit 4-band SimHash，配 ASan+UBSan 与 614,536 差分用例全绿 CI。
+
+[源码与说明](https://github.com/h1neolzr7f/verified-c99-kernels) · [34 条公理审计](https://github.com/h1neolzr7f/verified-c99-kernels/blob/main/lean/AxiomAudit.lean) · [CI](https://github.com/h1neolzr7f/verified-c99-kernels/actions/workflows/verify.yml)
 
 ### [grokbot-lite](https://github.com/h1neolzr7f/grokbot-lite)
 
@@ -86,3 +80,9 @@
 本仓库保存智能鱼缸代码，其余项目在独立仓库维护。活跃主线分别为 `Manga-NAI-GPT`、`NaiXueZhang-Studio-Upgrade`、`sakurayo-zombietide`；第三方开源社区接力维护仓为 `apk-reverse`（上游 `codeberg.org/reverse-skill-lab/apk-reverse`，不列作个人原创作品）。旧历史线与交接仓（`Manga-Editor-Desu-NAI`、`NaiXueZhang-Studio`、`NaiXueZhang-Studio-Dev`、`pixiv-nai-gallery-public`、`NaiXueZhang-Phone-APK`、`sakurayo-v46-handoff`）及纯上游收藏 Fork 均已规范标为 `Archived`。
 
 公开署名使用 GitHub 账号，不收录真实身份信息、设备密钥、私人运行数据与完整训练集。演示账号仅用于本地运行。
+
+## AI 形式化验证 Harness 压测产出（Lean 4 + Mathlib · 43 仓）
+
+> **立场与边界说明**：本人是软件/系统工程师，并非传统数学研究者。以下 43 个零 `sorry` Lean 4 仓库均由自研闭源多 Agent 求解 Harness 驱动大模型协作生成，用于对形式化验证流水线与反作弊审计做高强度压测；仅主张通过 Lean 4 + Rust `nanoda_bin` 双内核与公网 GitHub Actions 机械核验，未经数学期刊同行评审。开源审计工具与 12 项工程复盘见 **[lean-harness-audit](https://github.com/h1neolzr7f/lean-harness-audit)**。
+
+- **[43 仓验证总索引（litang-academic-club）](https://github.com/h1neolzr7f/litang-academic-club)**（[在线索引](https://h1neolzr7f.github.io/litang-academic-club/) · [Zenodo 合集 (43)](https://zenodo.org/communities/litang-academic-club/) · [llms.txt](https://h1neolzr7f.github.io/litang-academic-club/llms.txt)）：6 仓双内核验证集（32,266L Lean 4.34.1，含 `sharp-ball-l1-cotype-lean`、`quantum-mass-gap-locality-lean`、`haldane-aklt-spectral-gap-lean`、`hilbert-l1-lipschitz-extension-lean`、`lang-plaut-doubling-hilbert-lean`、`l1-markov-cotype-two-lean`）+ 37 仓第三方 `open-math-agents` 基准批量验证集（37,605L Lean 4.33.1）。
